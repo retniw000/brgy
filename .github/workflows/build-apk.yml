@@ -6,6 +6,12 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write   # needed to create the GitHub Release
+
+env:
+  VERSION: 1.0.${{ github.run_number }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,16 +38,46 @@ jobs:
           -p:AndroidSdkDirectory="$ANDROID_HOME"
           -p:AcceptAndroidSDKLicenses=True
 
+      # Signed with the same keystore every time, so a new release installs over the old one.
       - name: Build signed APK
         run: >
           dotnet publish BarangayPortal/BarangayPortal.csproj
           -c Release
           -f net10.0-android
-          -p:AndroidSdkDirectory="$ANDROID_HOME"
           -o out
+          -p:AndroidSdkDirectory="$ANDROID_HOME"
+          -p:ApplicationVersion=${{ github.run_number }}
+          -p:ApplicationDisplayVersion=${{ env.VERSION }}
+          -p:AndroidKeyStore=true
+          -p:AndroidSigningKeyStore="$GITHUB_WORKSPACE/BarangayPortal/brgy-release.keystore"
+          -p:AndroidSigningKeyAlias=brgy
+          -p:AndroidSigningKeyPass=eserbisyo2026
+          -p:AndroidSigningStorePass=eserbisyo2026
+
+      - name: Name the APK
+        run: cp out/*-Signed.apk "e-Serbisyo-${VERSION}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: e-Serbisyo-apk
-          path: out/*-Signed.apk
+          name: e-Serbisyo-${{ env.VERSION }}
+          path: e-Serbisyo-${{ env.VERSION }}.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: e-Serbisyo ${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          files: e-Serbisyo-${{ env.VERSION }}.apk
+          body: |
+            Android APK for Barangay e-Serbisyo (document requests).
+
+            **Install:** download `e-Serbisyo-${{ env.VERSION }}.apk` on your phone and open it. Allow installs from your browser or file manager if Android asks.
+            New versions install over old ones and keep your data.
+
+            Demo staff PIN: `1234`
+
+            Built from ${{ github.sha }}.

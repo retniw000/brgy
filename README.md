@@ -47,7 +47,7 @@ On the first screen, choose:
 
 ## Build the APK
 
-**GitHub Actions:** every push to `main` builds a signed APK. Open the **Actions** tab, pick the latest run, and download the `e-Serbisyo-apk` artifact.
+**Download:** every push to `main` builds a signed APK and publishes it on the [Releases](https://github.com/retniw000/brgy/releases/latest) page as `e-Serbisyo-1.0.N.apk`. All builds use the same signing key (`BarangayPortal/brgy-release.keystore`), so a new version installs over the old one. This key is public in the repo, so make a private one before distributing the app outside class.
 
 **On your PC:**
 
