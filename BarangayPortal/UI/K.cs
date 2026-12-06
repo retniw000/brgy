@@ -36,7 +36,7 @@ public static class K
     public static LinearLayout Col(int gapDp = 0)
     {
         var l = new LinearLayout(Ctx) { Orientation = Orientation.Vertical };
-        if (gapDp > 0) { l.DividerDrawable = Gap(Dp(gapDp)); l.ShowDividers = ShowDividers.Middle; }
+        if (gapDp > 0) { l.SetDividerDrawable(Gap(Dp(gapDp))); l.ShowDividers = ShowDividers.Middle; }
         return l;
     }
 
@@ -44,7 +44,7 @@ public static class K
     {
         var l = new LinearLayout(Ctx) { Orientation = Orientation.Horizontal };
         l.SetGravity(GravityFlags.CenterVertical);
-        if (gapDp > 0) { l.DividerDrawable = Gap(Dp(gapDp)); l.ShowDividers = ShowDividers.Middle; }
+        if (gapDp > 0) { l.SetDividerDrawable(Gap(Dp(gapDp))); l.ShowDividers = ShowDividers.Middle; }
         return l;
     }
 
