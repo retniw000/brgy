@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BarangayPortal</RootNamespace>
+    <ApplicationId>ph.brgy.maligaya.eserbisyo</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <!-- Bindings mark many old Android APIs obsolete; keep the build log readable. -->
+    <NoWarn>$(NoWarn);CA1416;CA1422;CS0618;CS0672</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Material 3 components (buttons, text fields, chips, bottom navigation, dialogs) -->
+    <PackageReference Include="Xamarin.Google.Android.Material" Version="1.12.0.*" />
+    <!-- SQLite ORM written in C#, plus the native SQLite engine -->
+    <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+    <PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.10" />
+    <!-- QR code for the claim stub -->
+    <PackageReference Include="ZXing.Net" Version="0.16.9" />
+  </ItemGroup>
+
+</Project>
