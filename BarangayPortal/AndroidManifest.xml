@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Required by Android. The Activity itself is declared with [Activity] attributes in MainActivity.cs. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application
+      android:allowBackup="true"
+      android:icon="@mipmap/ic_launcher"
+      android:label="e-Serbisyo"
+      android:supportsRtl="true"
+      android:theme="@style/Theme.Material3.Light.NoActionBar" />
+</manifest>
